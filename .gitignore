@@ -1,0 +1,11 @@
+target/
+node_modules/
+dist/
+data/
+output/
+.workbuddy/
+.tools/
+*.log
+.DS_Store
+.idea/
+.vscode/

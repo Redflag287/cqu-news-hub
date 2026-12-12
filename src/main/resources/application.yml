@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  shutdown: graceful
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript
+
+spring:
+  application:
+    name: cqu-news-hub
+  datasource:
+    url: jdbc:h2:file:./data/cqu-news;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 20
+  mvc:
+    async:
+      request-timeout: -1
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: GMT+8
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.cqu.news: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+cqu:
+  news:
+    base-url: https://www.cqu.edu.cn/
+    user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 CquNewsHub/1.0
+    connect-timeout-ms: 12000
+    request-delay-ms: 200
+    max-pages: 6
+    crawl-on-startup: true
+    schedule-enabled: true
+    cron: "0 0 7 * * *"
+    categories:
+      - code: jdxw
+        name: 焦点新闻
+        path: zdxw/jdxw.htm
+      - code: zhxw
+        name: 综合新闻
+        path: zdxw/zhxw.htm
+      - code: mtzd
+        name: 媒体重大
+        path: zdxw/mtzd.htm
